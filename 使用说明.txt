@@ -1,0 +1,41 @@
+﻿下班倒计时 · 桌面挂件
+======================
+
+这是一个无边框、半透明、始终置顶的小卡片，秒级倒数距离下班还有多久。
+
+【怎么用】
+
+1. 把整个文件夹放到任意位置（例如 D:\Tools\下班倒计时）。
+   ⚠️ 不要只复制 start-widget.vbs —— 它必须和 offwork-countdown.ps1 放在同一个文件夹里。
+
+2. 双击 start-widget.vbs 启动。不会弹出黑框。
+
+3. 操作方式：
+   · 按住卡片任意位置拖动 → 换位置（松手自动记住，可拖到任意一块显示器上）
+   · 双击卡片空白处 → 收起 / 展开成小胶囊
+   · 右上角齿轮 → 修改上班、下班时间（HH:MM，回车或点别处保存）
+   · 右上角箭头 → 收起 / 展开
+   · 右键 → 设置时间 / 收起展开 / 重置位置 / 退出
+
+4. 想开机自动启动，在文件夹里按住 Shift + 右键 → “在此处打开 PowerShell 窗口”，执行：
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\offwork-countdown.ps1 -InstallStartup
+   取消自启就把 -InstallStartup 换成 -UninstallStartup。
+
+【系统要求】
+
+Windows 10 / 11 自带 PowerShell 5.1 即可，不需要安装任何东西。
+界面图标用系统自带的 Segoe MDL2 Assets 字体，Win10 及以上都有。
+
+【配置存在哪】
+
+%LOCALAPPDATA%\OffworkCountdown\settings.json
+（如果那个目录写不进去，会自动存到本文件夹下的 _data\settings.json）
+删掉这个文件就恢复默认：09:00 - 18:00。
+
+【可能遇到的情况】
+
+· 第一次运行时 Windows 可能提示“已保护你的电脑”或杀毒软件警告 —— 因为这是 .vbs + PowerShell 脚本，
+  属于正常现象，选择“仍要运行”即可。介意的话可以右键 .ps1 自己看一眼源码，都是纯文本。
+· 如果双击没反应：可能已经有一个实例在运行（同一时间只允许一个），
+  在任务管理器里结束 powershell.exe 后再启动。
+· 关闭：右键卡片 → 退出。
